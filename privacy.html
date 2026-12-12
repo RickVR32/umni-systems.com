@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script defer src="https://ric-lee-basket-relay.mrrickielee.workers.dev/t.js" data-site="umni"></script>
+<title>Privacy notice — UMNi Systems</title>
+<meta name="description" content="How UMNi Systems, a Source Code Holdings brand, handles personal data on umni-systems.com." />
+<link rel="icon" href="/umni-favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/umni-favicon-180.png" />
+<link rel="canonical" href="https://umni-systems.com/privacy.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808; --bg2: #0d0d0d; --bg3: #121218;
+  --text: #f0f0ee; --body: #b9b9b3; --muted: #7a7a74; --rule: rgba(255,255,255,0.08);
+  --fx: #2563EB; --fx2: #5B8DEF; --fx-soft: rgba(37,99,235,0.12); --fx-border: rgba(37,99,235,0.3);
+  --mono: 'Space Mono', ui-monospace, monospace; --sans: 'DM Sans', system-ui, sans-serif; --serif: 'Fraunces', Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--body); font-family: var(--sans); font-weight: 300; font-size: 1rem; line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--fx2); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.2rem max(1.25rem, env(safe-area-inset-left)); border-bottom: 1px solid var(--rule); background: rgba(8,8,8,0.9); }
+.logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+.logo img { width: 34px; height: 34px; object-fit: cover; }
+.logo span { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text); }
+.back { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--text); }
+main { max-width: 740px; margin: 0 auto; padding: 4rem max(1.25rem, env(safe-area-inset-left)) 5rem; }
+.kicker { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fx); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem; }
+.kicker::before { content: ''; width: 24px; height: 1px; background: var(--fx); }
+h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; text-wrap: balance; }
+.updated { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2rem; }
+.lead { font-size: 1.08rem; color: var(--body); margin-bottom: 2.5rem; }
+h2 { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); margin: 2.6rem 0 0.8rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+h2 .n { color: var(--fx2); margin-right: 0.6rem; }
+p { margin-bottom: 1rem; }
+ul { margin: 0 0 1rem 1.2rem; }
+li { margin-bottom: 0.5rem; padding-left: 0.2rem; }
+li::marker { color: var(--fx2); }
+strong { color: var(--text); font-weight: 500; }
+.box { background: var(--bg2); border: 1px solid var(--fx-border); border-left: 2px solid var(--fx); padding: 1rem 1.3rem; margin: 1.2rem 0; font-size: 0.95rem; }
+.box p:last-child { margin-bottom: 0; }
+.tbl { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.88rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--bg3); font-weight: 400; }
+tr:last-child td { border-bottom: none; }
+td:first-child { color: var(--text); white-space: nowrap; }
+footer { border-top: 1px solid var(--rule); padding: 2rem max(1.25rem, env(safe-area-inset-left)); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--muted); text-align: center; line-height: 1.9; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/"><img src="/umni-favicon.png" alt="" width="34" height="34" /><span>UMNi-SYSTEMS&trade;</span></a>
+  <a class="back" href="/">&larr; Back to site</a>
+</header>
+
+<main>
+  <div class="kicker">Privacy notice</div>
+  <h1>Your data, kept simple.</h1>
+  <p class="updated">Last updated: December 2026</p>
+  <p class="lead">UMNi Systems sells trading tools, and those tools are bought on the MQL5 Marketplace, not here. This site is a brochure with a contact form and a small FAQ chat. This page explains what little personal data it handles and who else touches it.</p>
+
+  <h2><span class="n">01</span>Who we are</h2>
+  <p>UMNi Systems&trade; is a brand of <strong>Source Code Holdings Ltd</strong>, a UK company. For the website umni-systems.com, Source Code Holdings Ltd is the &ldquo;controller&rdquo; of your personal data under UK data protection law.</p>
+  <p>To reach us about anything on this page, use the contact form on the <a href="/#contact">home page</a> and choose &ldquo;Product question&rdquo;, or message us on <a href="https://t.me/UmniSystems" target="_blank" rel="noopener">Telegram</a>.</p>
+
+  <h2><span class="n">02</span>What we collect and why</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Where</th><th>What</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Contact form</td><td>The name or handle you type, your email or Telegram contact, the topic you pick, and your message.</td><td>To read and reply to your enquiry (product question, custom build, partnership).</td></tr>
+      <tr><td>Site statistics</td><td>Pages viewed, where you arrived from, rough device and country, time on page, how far you scrolled, and which links you click. No names, no email addresses.</td><td>To see which pages and products people look at, and whether the site works well.</td></tr>
+      <tr><td>FAQ chat (UMNi-AMANDA)</td><td>Your questions are answered inside your browser. The first 200 characters of each question you send are also recorded in the site statistics.</td><td>To see which questions people ask so the answers and the site can be improved.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="box"><p><strong>Please don&rsquo;t type personal or account details into the chat.</strong> It is an automated FAQ assistant, not a support desk. Questions are logged as described above, so keep them to the products. Use the contact form for anything personal.</p></div>
+  <p>We rely on our <strong>legitimate interests</strong> (running and improving a small business website) for the statistics, and on our legitimate interest in answering you for enquiries. If your enquiry leads to a purchase or custom work, we also use your details to carry that out.</p>
+
+  <h2><span class="n">03</span>Website statistics in more detail</h2>
+  <p>The site uses two small, first-party statistics scripts. Neither one uses advertising or sells data, and neither one builds a profile of you across other websites.</p>
+  <ul>
+    <li><strong>Ric-Lee analytics.</strong> Cookieless and does not store your IP address. It creates a visitor code that is mixed up (hashed) with a value that changes every day, so it cannot follow you from one day to the next. It keeps the pages you view and basic device, browser and country information, and records page-speed measurements. It switches itself off if your browser sends a Do Not Track or Global Privacy Control signal, and it ignores known bots. It runs on Cloudflare&rsquo;s network.</li>
+    <li><strong>UMNi site statistics.</strong> An older script that sends the page you are on, the page you came from, any campaign tags in the link you used, how long you stayed, how far you scrolled, which tracked links you clicked (such as buying links to MQL5 or links to other sites), and the chat questions mentioned above. Each visit gets a random code that is not saved on your device. It is hosted on Vercel. It does not read the Do Not Track signal.</li>
+  </ul>
+  <p>Like any web server, the services that deliver these scripts can see your IP address while your browser connects. We do not use it to identify you and do not store it with the statistics.</p>
+
+  <h2><span class="n">04</span>Cookies and storage</h2>
+  <p>This site does not set cookies and does not store anything in your browser for visitors. (The site owner can switch the statistics off on his own devices, which saves a small on/off flag on those devices only.) Because of this there is no cookie banner.</p>
+
+  <h2><span class="n">05</span>Who else handles data</h2>
+  <p>We use a few other services to run the site. They process data for us, or in the case of the links in the last row, on their own terms once you leave:</p>
+  <ul>
+    <li><strong>GitHub Pages</strong> hosts the site, and like any host it sees standard connection details (such as your IP address) when pages are requested.</li>
+    <li><strong>Formspree</strong> receives and forwards what you type into the contact form. Messages are passed to us, and Formspree may keep a copy.</li>
+    <li><strong>Cloudflare</strong> and <strong>Vercel</strong> run the two statistics services described above.</li>
+    <li><strong>Google Fonts</strong> and <strong>jsDelivr</strong> supply the typefaces and the payment-method icons. Your browser contacts them directly, so they can see your IP address.</li>
+    <li><strong>MQL5 (MetaQuotes)</strong>, <strong>Telegram</strong>, <strong>TikTok</strong>, <strong>Instagram</strong> and <strong>Source Code Holdings&rsquo; own site</strong>. If you follow a link to any of them, their own privacy notices apply. Purchases are made and paid for on MQL5; we do not take card details on this site.</li>
+  </ul>
+  <p>Some of these providers are based outside the UK, including in the United States. Where that is the case, they rely on the safeguards that UK law allows for international transfers. We do not sell your data or share it for advertising.</p>
+
+  <h2><span class="n">06</span>How long we keep it</h2>
+  <p>Enquiries are kept for as long as needed to deal with them and any follow-up, and then deleted. Statistics are kept only for as long as they are useful for understanding how the site is used.</p>
+
+  <h2><span class="n">07</span>Your rights</h2>
+  <p>You can ask us to see the personal data we hold about you, correct it, delete it, or stop using it for a particular purpose. Use the contact route in section 01. We aim to reply within a month. Since the statistics don&rsquo;t identify individual visitors, we usually can&rsquo;t find your visit in them, but we will tell you if that is the case.</p>
+  <p>If you are unhappy with how we have handled your data, you can complain to the UK Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>. We would appreciate the chance to put it right first.</p>
+
+  <h2><span class="n">08</span>Changes</h2>
+  <p>If we change how the site handles data, for example by adding a new service, we will update this page and its date.</p>
+</main>
+
+<footer>
+  UMNi Systems&trade; &mdash; Unified Market Network Intelligence<br />
+  &copy; 2026 Source Code Holdings Ltd &middot; <a href="/">umni-systems.com</a> &middot; Privacy
+</footer>
+</body>
+</html>
