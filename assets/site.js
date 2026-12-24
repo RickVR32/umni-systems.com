@@ -1,4 +1,9 @@
 (function(){
+  var tb = document.querySelector('.theme-btn'), root = document.documentElement;
+  function setT(t){ root.setAttribute('data-theme', t); try{ localStorage.setItem('umni-theme', t); }catch(e){}
+    if (tb) tb.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#F6F6F3' : '#07080A'); }
+  if (tb) { setT(root.getAttribute('data-theme') || 'dark'); tb.addEventListener('click', function(){ setT(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }); }
   var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   if (btn && nav) btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   var rv = document.querySelectorAll('.rv');
