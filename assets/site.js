@@ -20,6 +20,25 @@
   });
 })();
 
+/* Rotating product hero */
+(function(){
+  var st=document.querySelector('.hero-stage'), cap=document.getElementById('heroCap');
+  if(!st||!cap) return;
+  var imgs=[].slice.call(st.querySelectorAll('img')), i=0, t;
+  imgs.forEach(function(im){ im.loading='eager'; });
+  function show(n){
+    imgs[i].classList.remove('on'); i=(n+imgs.length)%imgs.length; var im=imgs[i]; im.classList.add('on');
+    cap.classList.add('fade');
+    setTimeout(function(){ cap.href=im.dataset.href; cap.querySelector('b').textContent=im.dataset.code; cap.querySelector('span').textContent=im.dataset.stands; cap.classList.remove('fade'); },350);
+  }
+  function go(){ t=setInterval(function(){ show(i+1); },3200); }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+  var mark=st.parentNode;
+  mark.addEventListener('mouseenter',function(){ clearInterval(t); });
+  mark.addEventListener('mouseleave',function(){ clearInterval(t); go(); });
+  document.addEventListener('visibilitychange',function(){ clearInterval(t); if(!document.hidden) go(); });
+})();
+
 var CARA_AV=(document.querySelector('#amanda-toggle img')||{}).src||'';
 
 

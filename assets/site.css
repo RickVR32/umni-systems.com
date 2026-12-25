@@ -71,7 +71,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 .chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(18,21,26,.92);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;font-size:.9rem;box-shadow:0 20px 40px rgba(0,0,0,.4);white-space:nowrap}
 .chip img{width:28px;height:28px}
 .chip b{font-weight:600}
-.chip.c1{top:4%;left:-18%}.chip.c2{top:44%;right:-22%}.chip.c3{bottom:2%;left:-8%}
+.chip.c1{top:4%;left:-18%}.chip.c2{top:44%;right:-22%}.chip.c3{top:68%;left:-16%}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr;padding-top:70px;padding-bottom:80px}.hero-mark{width:200px;justify-self:start}.chip{display:none}}
 
 /* stats */
@@ -285,6 +285,20 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 .tg{color:#E9EEF2}
 .nav a.btn-p,.nav a.btn-p:hover{color:#fff;background:var(--blue)}
 .nav a.btn-p:hover{background:#1D4FD8}
+
+/* Rotating product hero */
+.hero-stage{position:relative;width:100%;aspect-ratio:1}
+.hero-stage::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.30),rgba(37,99,235,0) 68%);filter:blur(10px)}
+.hero-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.86) translateY(14px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 30px 60px rgba(37,99,235,.35))}
+.hero-stage img.on{opacity:1;transform:none;animation:heroFloat 6s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.hero-cap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;text-decoration:none;color:var(--text);transition:opacity .4s}
+.hero-cap b{font-family:var(--display);font-size:1.9rem;letter-spacing:.04em;font-weight:700}
+.hero-cap span{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-cap.fade{opacity:0}
+.hero-cap:hover b{color:var(--blue2)}
+@media (max-width:960px){.hero-mark{width:min(320px,80vw);justify-self:center}}
+@media (prefers-reduced-motion:reduce){.hero-stage img{transition:none}.hero-stage img.on{animation:none}}
 
 /* Global reach map */
 .reach { max-width: 1200px; margin: 0 auto; padding: 0; position: relative; z-index: 1; animation: fadeUp 0.7s 0.35s ease both; }
