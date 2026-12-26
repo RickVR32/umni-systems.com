@@ -446,3 +446,15 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 .hero-chart{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.14) 42%,#000 80%);mask-image:linear-gradient(90deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.14) 42%,#000 80%)}
 .hero .wrap{z-index:2}
 @media (max-width:960px){.hero-chart{opacity:.35;-webkit-mask-image:none;mask-image:none}}
+
+/* Mobile polish (Dec 2026) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.gallery{align-items:flex-start}
+.pill,.pcard-n{white-space:nowrap}
+.pcard-top{flex-wrap:wrap}
+@media (max-width:600px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -28px 28px;padding:0 28px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;white-space:nowrap;font-size:.9rem;padding:9px 16px}
+  .gallery figure{flex-basis:min(230px,64vw)}
+}
