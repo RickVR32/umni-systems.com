@@ -300,6 +300,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 @media (max-width:960px){.hero-mark{width:min(320px,80vw);justify-self:center}}
 @media (prefers-reduced-motion:reduce){.hero-stage img{transition:none}.hero-stage img.on{animation:none}}
 
+/* Real screenshot gallery (phone captures) */
+.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;-webkit-overflow-scrolling:touch}
+.gallery figure{flex:0 0 min(260px,68vw);margin:0;scroll-snap-align:start}
+.gallery img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.gallery figcaption{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px;text-align:center}
+:root[data-theme=light] .gallery img{box-shadow:0 14px 30px rgba(11,13,12,.12)}
+
 /* Global reach map */
 .reach { max-width: 1200px; margin: 0 auto; padding: 0; position: relative; z-index: 1; animation: fadeUp 0.7s 0.35s ease both; }
 .reach-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
