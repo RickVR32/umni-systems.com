@@ -238,3 +238,101 @@ var CARA_AV=(document.querySelector('#amanda-toggle img')||{}).src||'';
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
   }
 })();
+
+/* Hero live chart -- sample candles drawn on a canvas behind the hero.
+   Sample data only: a random walk, never a real price feed. */
+(function(){
+  var cv=document.querySelector('.hero-chart'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'), root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1, CW=14, GAP=4, STEP=CW+GAP, AXIS=74, TOP=110, VOLH=0.14;
+  var bars=[], live, price=2648.35, drift=0, regime=0, lo=0, hi=0, tLo=0, tHi=0;
+  var BAR_MS=2400, barStart=0, offset=0, running=false, raf=0;
+
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function theme(){
+    var light=root.getAttribute('data-theme')==='light';
+    return light ? {grid:'rgba(11,13,12,.07)', axis:'rgba(11,13,12,.45)', up:'#16A34A', dn:'#DC2626', ma:'rgba(37,99,235,.75)', vol:'rgba(11,13,12,.06)', tagTxt:'#fff', label:'rgba(11,13,12,.38)'}
+                 : {grid:'rgba(255,255,255,.055)', axis:'rgba(242,241,236,.42)', up:'#2BD67B', dn:'#F0524B', ma:'rgba(91,141,239,.85)', vol:'rgba(255,255,255,.05)', tagTxt:'#07080A', label:'rgba(242,241,236,.32)'};
+  }
+  // next tick of the random walk, with slow regime changes so it trends and ranges like a real chart
+  function tick(){
+    if(Math.random()<0.006) regime=rnd(-1,1);
+    drift=drift*0.96+regime*0.0016+(2650-price)*0.00002;   // gentle trends that drift back towards the middle
+    price=price+drift+rnd(-0.6,0.6);
+    return Math.round(price*100)/100;
+  }
+  function newBar(){ var o=bars.length?bars[bars.length-1].c:price; return {o:o,h:o,l:o,c:o,v:0}; }
+  function fill(n){
+    bars=[];
+    for(var i=0;i<n;i++){ var b=newBar(); for(var k=0;k<18;k++){ var p=tick(); b.h=Math.max(b.h,p); b.l=Math.min(b.l,p); b.c=p; b.v+=rnd(.5,1.5); } bars.push(b); }
+    live=newBar(); bars.push(live);
+  }
+  function count(){ return Math.ceil((W-AXIS)/STEP)+3; }
+  function size(){
+    var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    CW=W<700?9:14; GAP=W<700?3:4; STEP=CW+GAP; AXIS=W<700?0:74;
+    var n=count(); if(bars.length<n) fill(n+40);
+  }
+  function ema(arr,len){ var k=2/(len+1), out=[], e=arr[0].c; for(var i=0;i<arr.length;i++){ e=arr[i].c*k+e*(1-k); out.push(e); } return out; }
+
+  function draw(){
+    var c=theme(); ctx.clearRect(0,0,W,H);
+    var n=count(), vis=bars.slice(-n), plotW=W-AXIS, bottom=H*(1-VOLH)-10;
+    tLo=Infinity; tHi=-Infinity;
+    for(var i=0;i<vis.length;i++){ tLo=Math.min(tLo,vis[i].l); tHi=Math.max(tHi,vis[i].h); }
+    var pad=(tHi-tLo)*0.18+0.5; tLo-=pad; tHi+=pad;
+    if(!hi){ lo=tLo; hi=tHi; } else { lo+=(tLo-lo)*0.06; hi+=(tHi-hi)*0.06; }   // ease the scale, no jumps
+    var y=function(p){ return TOP+(hi-p)/(hi-lo)*(bottom-TOP); };
+    // grid and price axis
+    var stepP=Math.pow(10,Math.floor(Math.log10((hi-lo)/5))); if((hi-lo)/stepP>10) stepP*=2;
+    ctx.lineWidth=1; ctx.font='11px "Space Mono",ui-monospace,monospace'; ctx.textBaseline='middle';
+    for(var p=Math.ceil(lo/stepP)*stepP;p<hi;p+=stepP){
+      var gy=Math.round(y(p))+.5; ctx.strokeStyle=c.grid; ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(plotW,gy); ctx.stroke();
+      if(AXIS){ ctx.fillStyle=c.axis; ctx.fillText(p.toFixed(2),plotW+10,gy); }
+    }
+    var x0=plotW-STEP*vis.length+offset;
+    for(var j=0;j<vis.length;j+=8){ var gx=Math.round(x0+j*STEP+CW/2)+.5; ctx.strokeStyle=c.grid; ctx.beginPath(); ctx.moveTo(gx,TOP-20); ctx.lineTo(gx,H); ctx.stroke(); }
+    // volume
+    var vmax=0; for(i=0;i<vis.length;i++) vmax=Math.max(vmax,vis[i].v);
+    ctx.fillStyle=c.vol;
+    for(i=0;i<vis.length;i++){ var vh=vis[i].v/(vmax||1)*H*VOLH*0.9; ctx.fillRect(x0+i*STEP,H-vh,CW,vh); }
+    // candles
+    for(i=0;i<vis.length;i++){
+      var b=vis[i], x=x0+i*STEP, up=b.c>=b.o, col=up?c.up:c.dn;
+      ctx.strokeStyle=col; ctx.fillStyle=col;
+      var cx=Math.round(x+CW/2)+.5; ctx.beginPath(); ctx.moveTo(cx,y(b.h)); ctx.lineTo(cx,y(b.l)); ctx.stroke();
+      var yt=y(Math.max(b.o,b.c)), yb=y(Math.min(b.o,b.c)); ctx.fillRect(Math.round(x),Math.round(yt),CW,Math.max(1,Math.round(yb-yt)));
+    }
+    // moving average
+    var e=ema(bars,21).slice(-n); ctx.strokeStyle=c.ma; ctx.lineWidth=1.6; ctx.beginPath();
+    for(i=0;i<e.length;i++){ var ex=x0+i*STEP+CW/2; if(i) ctx.lineTo(ex,y(e[i])); else ctx.moveTo(ex,y(e[i])); }
+    ctx.stroke(); ctx.lineWidth=1;
+    // last price line and tag
+    var lp=live.c, ly=Math.round(y(lp))+.5, lc=live.c>=live.o?c.up:c.dn;
+    ctx.setLineDash([4,4]); ctx.strokeStyle=lc; ctx.beginPath(); ctx.moveTo(0,ly); ctx.lineTo(plotW,ly); ctx.stroke(); ctx.setLineDash([]);
+    if(AXIS){ ctx.fillStyle=lc; ctx.fillRect(plotW+2,ly-10,AXIS-4,20); ctx.fillStyle=c.tagTxt; ctx.fillText(lp.toFixed(2),plotW+10,ly); }
+    // label
+    if(AXIS){ ctx.fillStyle=c.label; ctx.textBaseline='top'; ctx.textAlign='right'; ctx.fillText('XAUUSD · M5 · SAMPLE DATA',plotW-12,TOP-24); ctx.textAlign='left'; }
+  }
+
+  function frame(t){
+    if(!running) return;
+    if(!barStart) barStart=t;
+    // a few ticks per frame keep the live candle moving
+    if(Math.random()<0.35){ var p=tick(); live.h=Math.max(live.h,p); live.l=Math.min(live.l,p); live.c=p; live.v+=rnd(.2,.6); }
+    var k=(t-barStart)/BAR_MS;
+    if(k>=1){ barStart=t; offset=0; live=newBar(); bars.push(live); if(bars.length>count()+80) bars.splice(0,bars.length-count()-80); }
+    draw(); raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(running||reduce) return; running=true; barStart=0; raf=requestAnimationFrame(frame); }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+
+  size(); draw();
+  window.addEventListener('resize',function(){ size(); draw(); });
+  new MutationObserver(function(){ draw(); }).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es[0].isIntersecting?start():stop(); }).observe(cv); else start();
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+})();
