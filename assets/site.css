@@ -118,6 +118,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 .stickers figure{margin:0;text-align:center}
 .stickers img{width:100%;max-width:120px;margin:0 auto}
 .stickers figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media (max-width:600px){.stickers{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}.stickers img{max-width:104px}.stickers figcaption{white-space:nowrap}}
 .anat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:2rem}
 .anat div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .anat b{font-family:var(--mono);font-size:.82rem;letter-spacing:.15em;color:var(--blue2);display:block}
@@ -165,6 +166,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;lin
 .box-ph i{display:block;height:3px;border-radius:2px;background:var(--blue)}
 .box.lg{aspect-ratio:1/1}
 .box.lg .box-ph{width:52%}
+/* real render present: hide the placeholder card (it showed through the transparent render). If the render fails, onerror removes the img and the placeholder returns. */
+.box>img.render~.box-ph{display:none}
 
 /* product page */
 .crumbs{font-size:.9rem;color:var(--dim);margin-bottom:28px}
@@ -457,4 +460,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .filters::-webkit-scrollbar{display:none}
   .filters button{flex:0 0 auto;white-space:nowrap;font-size:.9rem;padding:9px 16px}
   .gallery figure{flex-basis:min(230px,64vw)}
+}
+
+/* Mobile audit fixes (27 Dec 2026) */
+@media (max-width:600px){
+  /* tighter vertical rhythm: 120px section gaps were too tall on a phone */
+  .sec{padding:76px 0}
+  .sec-tight{padding:56px 0}
+  .sec-head{margin-bottom:36px}
+  .cta{padding:80px 22px}
+  /* hero candles sat right behind the paragraph text */
+  .hero-chart{opacity:.16}
+  /* product filter row scrolls sideways: fade the edge so it reads as scrollable */
+  .filters{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  /* company page: reach map labels were ~9px */
+  .reach-label{font-size:.7rem}
+  .reach-legend{font-size:.64rem}
+  .reach-chip{font-size:.68rem}
+  .reach-note{font-size:.64rem}
+  /* CARA chat: readable text, real tap targets, and no iOS zoom on focus (inputs need 16px) */
+  #amanda-panel{max-height:calc(100dvh - 6.5rem)}
+  .amanda-messages{max-height:none;min-height:min(260px,38dvh)}
+  .amanda-name{font-size:.8rem}
+  .amanda-status{font-size:.66rem}
+  .amanda-close{font-size:1rem;min-width:44px;min-height:44px;margin:-10px -12px -10px 0}
+  .msg,.msg-bubble{font-size:.9rem}
+  .amanda-chips button{font-size:.72rem;padding:8px 12px}
+  .amanda-link{font-size:.72rem;padding:6px 10px}
+  #amanda-input{font-family:var(--body);font-size:16px;letter-spacing:0;line-height:1.4;min-height:64px;max-height:110px;padding:.55rem .8rem}
+  #amanda-send{font-size:.75rem;min-height:44px}
+  .amanda-footer-note{font-size:.6rem}
 }
