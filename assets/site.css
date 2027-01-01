@@ -507,3 +507,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wm path.on{cursor:pointer;stroke:#0a0c12}
 .wm path.hl,.wm .wm-dot.hl{filter:brightness(1.35) drop-shadow(0 0 6px rgba(91,141,239,.9));stroke:#fff;stroke-width:.9}
 .wm .wm-dot{stroke:#0a0c12;stroke-width:1;cursor:pointer}
+/* m2717: Ric credit underlined in UMNi blue */
+.ric-credit a{text-decoration-color:#2563EB;text-decoration-thickness:2px}
+.ric-credit a:hover{text-decoration-thickness:3px}
+/* m2717: world map, light theme */
+[data-theme=light] .reach-map{background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(37,99,235,.06),transparent 70%),linear-gradient(160deg,#f6f7f9,#eceef2);border-color:rgba(11,13,12,.1)}
+[data-theme=light] .wm path{fill:#d7dbe3;stroke:#f6f7f9}
+[data-theme=light] .wm path.on,[data-theme=light] .wm .wm-dot{stroke:#f6f7f9}
+[data-theme=light] .wm .home{fill:#0B0D0C!important}
+[data-theme=light] .wm .top{fill:#0ea5e9!important}
+[data-theme=light] .wm path.hl,[data-theme=light] .wm .wm-dot.hl{filter:brightness(1.1) drop-shadow(0 0 5px rgba(37,99,235,.55));stroke:#0B0D0C}
+[data-theme=light] .reach-tip{background:#fff;color:#0B0D0C;border-color:rgba(37,99,235,.35)}
+[data-theme=light] .reach-tip span{color:#2563EB}
+[data-theme=light] .lg-top{background:#0ea5e9;box-shadow:0 0 6px #0ea5e9}
+[data-theme=light] .lg-none{background:#d7dbe3}
