@@ -342,3 +342,6 @@ var CARA_AV=(document.querySelector('#amanda-toggle img')||{}).src||'';
 var pg=document.querySelector('.p-hero [data-release]');if(pg&&now>=Date.parse(pg.getAttribute('data-release')+'T00:00:00Z')){document.querySelectorAll('[data-soon]').forEach(function(e){e.hidden=true});document.querySelectorAll('[data-live]').forEach(function(e){e.hidden=false});}
 document.querySelectorAll('[data-release-price]').forEach(function(el){if(now>=Date.parse(el.getAttribute('data-release-price')+'T00:00:00Z'))el.textContent='Out now';});})();
 (function(){var now=Date.now();document.querySelectorAll('[data-soon-banner]').forEach(function(el){var d=el.getAttribute('data-soon-banner');if(d&&now>=Date.parse(d+'T00:00:00Z'))el.removeAttribute('data-soon-banner');});})();
+
+/* unreleased products stay grey until their launch day (UK) */
+(function(){var R={size:'2027-01-12',exit:'2027-01-26',lvls:'2027-02-09',prop:'2027-02-23',scan:'2027-03-09',expo:'2027-03-23',snap:'2027-04-06','trade-agent':'9999-12-31'};var now=Date.now();document.querySelectorAll('a.pcard[href*="products/"],.ftr a[href*="products/"]').forEach(function(a){var m=(a.getAttribute('href')||'').match(/products\/([a-z-]+)\//);if(!m)return;var d=R[m[1]];if(d&&now<Date.parse(d+'T00:00:00Z'))a.classList.add('unreleased');});})();

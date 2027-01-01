@@ -495,4 +495,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .road{display:grid;gap:10px}.road a{display:grid;grid-template-columns:90px 80px 1fr auto;gap:18px;align-items:center;padding:16px 20px;border:1px solid var(--line2);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .2s}.road a:hover{border-color:var(--blue,#2563EB)}.road b{font-family:var(--mono);font-size:.85rem;color:var(--muted)}.road .rd-n{font-weight:700;letter-spacing:.02em}.road .rd-t{color:var(--muted)}@media(max-width:640px){.road a{grid-template-columns:70px 1fr auto}.road .rd-t{display:none}}
 
-.box[data-soon-banner]::after{content:"IN DEVELOPMENT";position:absolute;z-index:3;top:26px;right:-58px;width:240px;text-align:center;transform:rotate(38deg);background:#F59E0B;color:#111;font-family:var(--mono);font-weight:700;font-size:.7rem;letter-spacing:.16em;padding:8px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}.box.lg[data-soon-banner]::after{top:40px;right:-70px;width:300px;font-size:.8rem;padding:10px 0}.reach{display:flex;flex-wrap:wrap;gap:10px}.reach span{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--muted)}
+.box[data-soon-banner]::after{content:"IN DEVELOPMENT";position:absolute;z-index:3;top:26px;right:-58px;width:240px;text-align:center;transform:rotate(38deg);background:#F59E0B;color:#111;font-family:var(--mono);font-weight:700;font-size:.7rem;letter-spacing:.16em;padding:8px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}.box.lg[data-soon-banner]::after{top:40px;right:-70px;width:300px;font-size:.8rem;padding:10px 0}.reach:not(#reach){display:flex;flex-wrap:wrap;gap:10px}.reach:not(#reach) span{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--muted)}
+
+/* unreleased products stay grey until their launch day (set by site.js) */
+.pcard.unreleased{filter:grayscale(1);opacity:.5}
+.pcard.unreleased:hover{opacity:.8}
+.ftr a.unreleased{opacity:.45}
